@@ -2663,7 +2663,7 @@
     "m_Title": "Grid",
     "m_Position": {
         "x": -1717.9998779296875,
-        "y": 1001.0001220703125
+        "y": 1001.0000610351563
     }
 }
 
@@ -3600,7 +3600,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "m_SerializedTexture": "",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"746f42a6e5662164f9e6050f59a9fcf7\",\"type\":3}}",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -4990,7 +4990,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "m_SerializedTexture": "",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"29c31706a4df7f943a70c1185969ae4e\",\"type\":3}}",
         "m_Guid": ""
     },
     "isMainTexture": false,

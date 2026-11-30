@@ -46,9 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1813857a6a79cf9488cd8ff0a2b6e1ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HelperAssistant
+  idleChance: 0.005
   maxSpeed: 1
-  minSpeed: 0.015
-  acceleration: 5
+  minSpeed: 0.02
+  acceleration: 3.5
   deceleration: 15
   slowDownRadius: 0.5
   Pen: {fileID: 1894722350862988600}

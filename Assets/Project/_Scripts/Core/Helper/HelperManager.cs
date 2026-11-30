@@ -62,7 +62,6 @@ public class HelperManager : MonoBehaviour
             return;
         
         nextHelper.gameObject.SetActive(true);
-        nextHelper.enabled = true;
         nextHelper.AwatarImage.sprite = AddHelperIcon;
         nextHelper.NameText.gameObject.SetActive(false);
         nextHelper.Button.onClick.RemoveAllListeners();

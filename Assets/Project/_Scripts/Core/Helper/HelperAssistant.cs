@@ -33,7 +33,7 @@ public class HelperAssistant : MonoBehaviour
 
     private float pixelDelay => Random.Range(0.05f, 0.15f);
     private float thoughtDelay => Random.Range(0.5f, 10f);
-    private float idleDelay => Random.Range(5f, 10f);
+    private float idleDelay => Random.Range(3f, 10f);
     
     public void InitializeChancks()
     {
@@ -106,9 +106,16 @@ public class HelperAssistant : MonoBehaviour
         else
             StartCoroutine(StartFindHumanaized());
     }
+    public void StopBot()
+    {
+        StopAllCoroutines();
+        gameObject.SetActive(false);
+    }
 
     private IEnumerator StartFindHumanaized()
     {
+        float delay = idleDelay;
+        //Debug.Log(delay);
         yield return new WaitForSeconds(idleDelay);
         
         chanks.Shuffle();
@@ -156,27 +163,58 @@ public class HelperAssistant : MonoBehaviour
     
     List<Vector2Int> BuildSnakeOrder(List<Vector2Int> pixels)
     {
-        var byRow = pixels
-            .GroupBy(p => p.y)
-            .OrderBy(g => g.Key)
-            .ToList();
-
         var result = new List<Vector2Int>(pixels.Count);
-        bool leftToRight = true;
+        if (pixels.Count == 0) return result;
+        
+        bool horizontal = Random.value < 0.5f;
+        bool forward = Random.value < 0.5f;
 
-        foreach (var row in byRow)
+        if (horizontal)
         {
-            var ordered = leftToRight
-                ? row.OrderBy(p => p.x)
-                : row.OrderByDescending(p => p.x);
-            result.AddRange(ordered);
-            leftToRight = !leftToRight;
+            var byRow = pixels.GroupBy(p => p.y);
+
+            var orderedRows = forward
+                ? byRow.OrderBy(g => g.Key)
+                : byRow.OrderByDescending(g => g.Key);
+
+            bool leftToRight = Random.value < 0.5f;
+
+            foreach (var row in orderedRows)
+            {
+                var ordered = leftToRight
+                    ? row.OrderBy(p => p.x)
+                    : row.OrderByDescending(p => p.x);
+                result.AddRange(ordered);
+                leftToRight = !leftToRight;
+            }
         }
+        else
+        {
+            var byCol = pixels.GroupBy(p => p.x);
+
+            var orderedCols = forward
+                ? byCol.OrderBy(g => g.Key)
+                : byCol.OrderByDescending(g => g.Key);
+
+            bool bottomToTop = Random.value < 0.5f;
+
+            foreach (var col in orderedCols)
+            {
+                var ordered = bottomToTop
+                    ? col.OrderBy(p => p.y)
+                    : col.OrderByDescending(p => p.y);
+                result.AddRange(ordered);
+                bottomToTop = !bottomToTop;
+            }
+        }
+
         return result;
     }
     
     private IEnumerator StartFindNearest()
     {
+        float delay = idleDelay;
+        //Debug.Log(delay);
         yield return new WaitForSeconds(idleDelay);
         
         while (true)

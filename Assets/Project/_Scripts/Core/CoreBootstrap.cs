@@ -23,9 +23,6 @@ public class CoreBootstrap : MonoBehaviour
     
     private IEnumerator Start()
     {
-        //QualitySettings.vSyncCount = 0; 
-        //Application.targetFrameRate = 30; 
-        
         //closeСurtain.Initialize();
         
         yield return null;
@@ -35,11 +32,10 @@ public class CoreBootstrap : MonoBehaviour
         LoadPlayerData();
         
         //settings.Initialize();
-        //spells.Initialize(player);
-        cameraMover.Initialize();
         mainImage.Initialize();
         playerHand.Initialize();
         helperManager.Initialize();
+        cameraMover.Initialize();
     }
 
     private void LoadPlayerData()

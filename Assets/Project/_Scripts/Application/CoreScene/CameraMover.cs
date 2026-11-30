@@ -6,12 +6,14 @@ public class CameraMover : MonoBehaviour
     [SerializeField] private PlayerHand playerHand;
     
     [SerializeField] private Camera mainCamera;
-    [SerializeField] private float maxZoom;
+    [SerializeField] private SpriteRenderer mainImage;
+    [SerializeField, Min(100)] private float paddingPersentage;
+    private float maxZoom;
     [SerializeField] private float minZoom;
     [SerializeField] private float zoomSpeed = 0.1f;
     [SerializeField] private Vector2 startPosition;
-    [SerializeField] private float XBorder;
-    [SerializeField] private float YBorder;
+    private float XBorder;
+    private float YBorder;
     [SerializeField] private PlayerInputHolder input;
 
     [SerializeField] private float inertia;
@@ -26,8 +28,30 @@ public class CameraMover : MonoBehaviour
         input.onClick += OnClick;
         input.onDrag += OnDrag;
         input.onZoom += OnZoom;
+        FitCameraToSprite();
     }
+    
+    private void FitCameraToSprite()
+    {
+        Camera cam = Camera.main!;
+        Renderer target = mainImage;
+        float screenAspect = (float)Screen.width / (float)Screen.height;
+        
+        Vector3 size = target.bounds.size;
+        float spriteWidth  = size.x;
+        float spriteHeight = size.y;
+        
+        float sizeByHeight = spriteHeight / 2f;
+        float sizeByWidth  = (spriteWidth / screenAspect) / 2f;
 
+        float targetSize = Mathf.Max(sizeByHeight, sizeByWidth);
+        maxZoom = targetSize * 5;
+        float sizeWithPadding = targetSize * (paddingPersentage / 100f);
+        XBorder = sizeWithPadding;
+        YBorder = sizeWithPadding;
+        cam.orthographicSize = sizeWithPadding;
+    }
+    
     private void OnClick(Vector2 pos)
     {
         CheckCoroutine();

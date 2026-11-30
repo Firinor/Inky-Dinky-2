@@ -9,8 +9,10 @@ public class PlayerHand : MonoBehaviour
 {
     public MainImageManager ImageManager;
     public CameraMover CameraMover;
+    [HideInInspector]
     public Color[] mainPixels;
     public Transform[] BrushColorPoints;
+    public HelperButton[] HelpersColorPoints;
     public PlayerInputHolder PlayerInput;
     public Camera mainCamera;
     public Material MainImageMaterial;
@@ -27,6 +29,7 @@ public class PlayerHand : MonoBehaviour
     public bool IsPainting { get; private set; }
     
     private Color32[] HighlightPixels;
+    private bool[] HelpersPixels;
     private Color32[] InGameSolvedPixels;
     public bool[] IsSolvedPixel;
     private Texture2D _inGameplayHighlight;
@@ -127,10 +130,11 @@ public class PlayerHand : MonoBehaviour
             filterMode = FilterMode.Point
         };
         HighlightPixels = new Color32[ImageManager.ImageLength];
-        for (int i = 0; i < HighlightPixels.Length; i++)
+        HelpersPixels = new bool[ImageManager.ImageLength];
+        /*for (int i = 0; i < HighlightPixels.Length; i++)
         {
             HighlightPixels[i] = new Color32();
-        }
+        }*/
         isHighlight = true;
     }
     private void CreateSolvedTexture()
@@ -151,10 +155,27 @@ public class PlayerHand : MonoBehaviour
     
     public bool TryAddColorToBrush(ColorJar jar)
     {
-        Transform emptyPoint = BrushColorPoints.FirstOrDefault(p => p.childCount == 0);
+        bool isHelper = false;
+        HelperButton helperButton = HelpersColorPoints.FirstOrDefault(p => p.enabled && p.jar == null);
+        Transform emptyPoint = null;
+        if (helperButton is not null)
+        {
+            isHelper = true;
+            emptyPoint = helperButton.ColorJarPoint;
+        }
+        if (emptyPoint is null)
+        {
+            emptyPoint = BrushColorPoints.FirstOrDefault(p => p.childCount == 0);
+        }
         if (emptyPoint is null)
             return false;
 
+        if (isHelper)
+        {
+            helperButton.AddJar(jar);
+            return true;
+        }
+        
         jar.transform.SetParent(emptyPoint);
         jar.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
         jar.Button.onClick.RemoveAllListeners();
@@ -253,6 +274,18 @@ public class PlayerHand : MonoBehaviour
                 RemoveColorFromBrush(brush[0], isHandMade: true);
 
             ColorJar targetColorJar = ImageManager.GetColorJarByColorCode(targetColor);
+            if (targetColorJar is null)
+            {
+                HelperButton helperButton = HelpersColorPoints.FirstOrDefault(
+                    h =>
+                    h.jar != null 
+                    && h.jar.ColorImage.color.IsEqualColorCode(targetColor));
+                if (helperButton is not null)
+                {
+                    targetColorJar = helperButton.jar;
+                    helperButton.RemoveColorJar(isAuto: false);
+                }
+            }
             TryAddColorToBrush(targetColorJar);
             return;
         }

@@ -1515,6 +1515,11 @@ MonoBehaviour:
   - {fileID: 487769425}
   - {fileID: 661213794}
   - {fileID: 2088274346}
+  HelpersColorPoints:
+  - {fileID: 7829685705984039869}
+  - {fileID: 1247831128}
+  - {fileID: 653885463}
+  - {fileID: 1376822131}
   PlayerInput: {fileID: 7491249304532976545}
   mainCamera: {fileID: 519420031}
   MainImageMaterial: {fileID: 2100000, guid: c15010fa02361b54ebd70e807b0e6e76, type: 2}
@@ -1674,7 +1679,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 1
+  orthographic size: 3.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -4039,7 +4044,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -703.1248, y: 0}
+  m_AnchoredPosition: {x: -2222.2202, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &939414418
@@ -7897,12 +7902,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraMover
   playerHand: {fileID: 430180722}
   mainCamera: {fileID: 519420031}
-  maxZoom: 10
+  mainImage: {fileID: 2079583151}
+  paddingPersentage: 115
   minZoom: 0.04
   zoomSpeed: 0.05
   startPosition: {x: 0, y: 0}
-  XBorder: 8
-  YBorder: 8
   input: {fileID: 7491249304532976545}
   inertia: 1
   autoSpeed: 0.5
